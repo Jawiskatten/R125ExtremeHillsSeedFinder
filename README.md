@@ -92,6 +92,20 @@ operational GUI backend. The GUI starts the selected CLI executable as a
 separate worker, reads both output streams concurrently, and retains only
 completed batch CSVs under `%LOCALAPPDATA%`. See [GUI details](docs/GUI.md).
 
+Windows release packaging rebuilds the three ZIPs from explicit CPU, HIP, and
+GUI build directories, then extracts the staged ZIPs and runs both finder
+packages (including the GUI's bundled engines) with the GUI's seed-69130
+height-map arguments. Packaging fails unless each returns the verified
+12,841-block result and a nonempty preview CSV:
+
+```powershell
+.\tools\package-windows-release.ps1 `
+  -CpuBuildDirectory ..\build-v014-cpu `
+  -HipBuildDirectory ..\build-v014-hip `
+  -GuiPublishDirectory ..\build-v014-gui `
+  -OutputDirectory ..\release-assets-v014
+```
+
 Known examples include seed `69130` (12,841 blocks) and the project discovery
 seed `1637635974` (85,239 blocks). In Minecraft Java 1.2.5, create a new
 Overworld with the displayed seed and teleport to the CSV's `tp_x`, `tp_y`, and
