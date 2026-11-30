@@ -84,11 +84,13 @@ compatible AMD GPU driver and HIP runtime; NVIDIA CUDA is experimental and has
 not been runtime-tested on NVIDIA hardware. See [CUDA status](docs/CUDA_STATUS.md).
 
 Build the dashboard with `-DR125_BUILD_GUI=ON` and
-`cmake --build build-gui --target r125_gui`. It starts the selected CLI executable as a separate worker,
-supports stopping between batches, resumes its leaderboard from completed
-batch CSVs, and writes results under `%LOCALAPPDATA%`. It requests actual
-height-map exports for verified islands and plots those column heights in the
-preview. See [GUI details](docs/GUI.md).
+`cmake --build build-gui --target r125_gui`. The Windows release GUI bundles
+separate CPU and AMD HIP engines and selects the matching executable when the
+backend is changed. AMD HIP requires the HIP SDK/runtime 7.1 and a compatible
+Radeon driver; NVIDIA CUDA is experimental and is not included as an
+operational GUI backend. The GUI starts the selected CLI executable as a
+separate worker, reads both output streams concurrently, and retains only
+completed batch CSVs under `%LOCALAPPDATA%`. See [GUI details](docs/GUI.md).
 
 Known examples include seed `69130` (12,841 blocks) and the project discovery
 seed `1637635974` (85,239 blocks). In Minecraft Java 1.2.5, create a new
