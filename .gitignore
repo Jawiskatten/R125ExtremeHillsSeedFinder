@@ -1,6 +1,8 @@
 /build*/
 /reference/
 /cubiomes/.git/
+/cubiomes/docs/
+/cubiomes/tests.c
 /cubiomes/*.o
 /cubiomes/*.a
 /gui/bin/
